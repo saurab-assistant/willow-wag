@@ -12,7 +12,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) return;
     setArmed(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.05, rootMargin: "0px 0px 18% 0px" });
     io.observe(el); return () => io.disconnect();
   }, []);
   return <div ref={ref} className={`${armed ? "reveal" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
@@ -23,7 +23,7 @@ export function Marquee({ items }: { items: string[] }) {
   const row = [...items, ...items, ...items, ...items];
   return (
     <div className={`marquee ${paused ? "paused" : ""}`}>
-      <div className="marquee-track" aria-hidden="true">{row.map((t, i) => <span key={i}>{t} ✦</span>)}</div>
+      <div className="marquee-track" aria-hidden="true">{row.map((t, i) => <span key={i}>{t} ●</span>)}</div>
       <button className="marquee-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play scrolling banner" : "Pause scrolling banner"}>{paused ? "▶" : "❚❚"}</button>
     </div>
   );
@@ -32,7 +32,7 @@ export function Marquee({ items }: { items: string[] }) {
 export function SectionHead({ eyebrow, title, href, linkText }: { eyebrow: string; title: string; href?: string; linkText?: string }) {
   return (
     <Reveal><div className="section-head">
-      <div><p className="eyebrow">{eyebrow}</p><h2 className="display">{title}</h2></div>
+      <div><p className="sticker-label">{eyebrow}</p><h2 className="display">{title}</h2></div>
       {href && <Link className="link-arrow" href={href}>{linkText || "View all"} <span aria-hidden="true">→</span></Link>}
     </div></Reveal>
   );

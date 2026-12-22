@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ store: string
   return (<>
     <div className="wrap page-hero">
       <p className="crumbs"><Link href={b}>Home</Link> / About</p>
-      <p className="eyebrow" style={{ marginTop: "1rem" }}>{store.story.eyebrow}</p>
+      <p className="sticker-label" style={{ marginTop: "1rem" }}>{store.story.eyebrow}</p>
       <h1 className="display">{store.story.title}</h1>
       <p>{store.tagline}</p>
     </div>

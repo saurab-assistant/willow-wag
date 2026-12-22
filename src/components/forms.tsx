@@ -13,7 +13,7 @@ export function Newsletter({ store }: { store: Store }) {
   };
   return (
     <section className="newsletter"><div className="wrap">
-      <p className="eyebrow">The inner circle</p>
+      <p className="sticker-label">The Wagging Post</p>
       <h2 className="display">{store.newsletter.title}</h2>
       <p>{store.newsletter.sub}</p>
       <form className="news-form" onSubmit={submit} noValidate>

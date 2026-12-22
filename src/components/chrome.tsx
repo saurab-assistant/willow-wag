@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import type { Store } from "../lib/types";
 import { useCart } from "../lib/cart";
 import { money } from "../lib/format";
-import { BackToTop } from "./ui";
+import { BackToTop, Marquee } from "./ui";
+import { BEHAVIOURS, usePet } from "../lib/pet";
 
 const I = {
   search: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>,
@@ -16,45 +17,67 @@ const I = {
   close: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>,
 };
 
+
 export function Header({ store }: { store: Store }) {
   const { count, setDrawerOpen, wishlist } = useCart();
+  const { pet } = usePet();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const b = `/${store.slug}`;
-  const links = [
-    ["Shop", `${b}/shop`],
-    ...store.collections.map(c => [c.name, `${b}/collections/${c.slug}`] as [string, string]),
-    ["About", `${b}/about`], ["Journal", `${b}/journal`], ["Contact", `${b}/contact`],
-  ] as [string, string][];
-  const nav = (items: [string, string][], label: string) => (
-    <nav className="nav" aria-label={label}>
-      {items.map(([t, h]) => <Link key={h} className={`navlink ${pathname === h ? "active" : ""}`} aria-current={pathname === h ? "page" : undefined} href={h}>{t}</Link>)}
-    </nav>
-  );
+  const petName = pet?.name.trim();
   return (
     <>
-      <div className="announce">{store.announcement}</div>
-      <header className={`header ${store.theme.header}`}>
+      <div className="ww-marquee"><Marquee items={store.theme.marquee} /></div>
+      <header className="header ww-header">
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
-          {nav(links.slice(0, 5), "Primary")}
-          <Link className="logo" href={b}>{store.brand}</Link>
+          <Link className="logo ww-logo" href={b} aria-label={`${store.brand} home`}>
+            <span className="logo-paw" aria-hidden="true">●</span>
+            Willow<span className="logo-amp">&amp;</span>Wag
+          </Link>
+          <nav className="pill-nav" aria-label="Shop by routine">
+            {BEHAVIOURS.map(beh => (
+              <Link key={beh.key} className={`pill pill-${beh.key}`} href={`${b}/shop?routine=${beh.key}`}>
+                <span className="pill-dot" aria-hidden="true" />{beh.label}
+              </Link>
+            ))}
+            <Link className="pill pill-quiz" href={`${b}#quiz`}>{petName ? `${petName}'s profile` : "Quiz"}</Link>
+            <Link className="pill pill-club" href={`${b}#club`}>Club</Link>
+          </nav>
           <div className="header-icons">
-            {nav(links.slice(5), "Secondary")}
             <Link className="icon-btn" href={`${b}/search`} aria-label="Search">{I.search}</Link>
             <Link className="icon-btn" href={`${b}/wishlist`} aria-label={`Wishlist, ${wishlist.length} items`}>{I.heart}{wishlist.length > 0 && <span className="cart-count" key={wishlist.length}>{wishlist.length}</span>}</Link>
-            <button className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label={`Open cart, ${count} items`}>{I.bag}{count > 0 && <span className="cart-count pop" key={count}>{count}</span>}</button>
+            <button className="box-btn" onClick={() => setDrawerOpen(true)} aria-label={`Open my box, ${count} items`}>
+              {I.bag}<span className="box-btn-label">My Box</span>
+              {count > 0 && <span className="cart-count pop" key={count}>{count}</span>}
+            </button>
           </div>
         </div>
         <div className={`wrap mobile-nav ${open ? "open" : ""}`}>
-          {links.map(([t, h]) => <Link key={h} className="navlink" href={h} onClick={() => setOpen(false)}>{t}</Link>)}
+          {BEHAVIOURS.map(beh => (
+            <Link key={beh.key} className="navlink" href={`${b}/shop?routine=${beh.key}`} onClick={() => setOpen(false)}>{beh.label} — {beh.blurb}</Link>
+          ))}
+          <Link className="navlink" href={`${b}/shop`} onClick={() => setOpen(false)}>Shop everything</Link>
+          <Link className="navlink" href={`${b}#quiz`} onClick={() => setOpen(false)}>Pet quiz{petName ? ` (${petName})` : ""}</Link>
+          <Link className="navlink" href={`${b}#box`} onClick={() => setOpen(false)}>Build-a-Box</Link>
+          <Link className="navlink" href={`${b}/about`} onClick={() => setOpen(false)}>About</Link>
+          <Link className="navlink" href={`${b}/journal`} onClick={() => setOpen(false)}>Journal</Link>
+          <Link className="navlink" href={`${b}/contact`} onClick={() => setOpen(false)}>Contact</Link>
           <Link className="navlink" href={`${b}/faq`} onClick={() => setOpen(false)}>FAQ</Link>
-          <Link className="navlink" href="/" onClick={() => setOpen(false)}>← All 10 stores</Link>
         </div>
       </header>
+      <nav className="thumb-bar" aria-label="Quick navigation">
+        <Link href={`${b}#quiz`} className={pathname === b ? "on" : ""}><span aria-hidden="true">?</span>Quiz</Link>
+        <Link href={`${b}/shop`} className={pathname === `${b}/shop` ? "on" : ""}><span aria-hidden="true">▦</span>Shop</Link>
+        <button onClick={() => setDrawerOpen(true)} aria-label={`Open my box, ${count} items`}>
+          <span aria-hidden="true">▣</span>My Box{count > 0 && <em className="thumb-count">{count}</em>}
+        </button>
+        <Link href={`${b}#club`}><span aria-hidden="true">♥</span>Club</Link>
+      </nav>
     </>
   );
 }
+
 
 export function CartDrawer({ store }: { store: Store }) {
   const { items, subtotal, drawerOpen, setDrawerOpen, setQty, remove, restore, showToast, promo, setPromo } = useCart();
@@ -105,11 +128,11 @@ export function CartDrawer({ store }: { store: Store }) {
     <>
       <div className={`drawer-overlay ${closing ? "out" : ""}`} onClick={close} />
       <aside ref={drawerRef} className={`drawer ${closing ? "out" : ""}`} role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-        <div className="drawer-head"><h3 id="drawer-title">Your cart {items.length > 0 && `(${items.reduce((a, i) => a + i.qty, 0)})`}</h3>
-          <button className="icon-btn" data-autofocus aria-label="Close cart" onClick={close}>{I.close}</button></div>
+        <div className="drawer-head"><h3 id="drawer-title">My Box {items.length > 0 && `(${items.reduce((a, i) => a + i.qty, 0)})`}</h3>
+          <button className="icon-btn" data-autofocus aria-label="Close my box" onClick={close}>{I.close}</button></div>
         <div className="drawer-body">
           {items.length === 0 ? (
-            <div className="empty"><h3>Your cart is empty</h3><p>Beautiful things are waiting.</p>
+            <div className="empty"><h3>My Box is tragically empty</h3><p>Pick a walk, play, nap and eat thing — or start with the quiz.</p>
               <p style={{ marginTop: "1.4rem" }}><Link className="btn" href={`${b}/shop`} onClick={close}>Start shopping</Link></p></div>
           ) : (<>
             <p style={{ paddingTop: "1.2rem", fontSize: ".92rem" }} aria-live="polite">{toFree > 0 ? <>Add <b>{money(toFree)}</b> more for free shipping</> : <b>Free shipping unlocked ✓</b>}</p>
@@ -171,39 +194,43 @@ export function Toast() {
   );
 }
 
+
 export function Footer({ store }: { store: Store }) {
   const b = `/${store.slug}`;
   return (
-    <footer className="footer">
+    <footer className="footer ww-footer">
       <div className="wrap">
+        <p className="footer-big">Good pets.<br />Great stuff.</p>
         <div className="footer-grid">
           <div>
-            <Link className="logo" href={b}>{store.brand}</Link>
+            <Link className="logo ww-logo" href={b}>Willow<span className="logo-amp">&amp;</span>Wag</Link>
             <p className="brand-blurb">{store.tagline}</p>
-            <p className="brand-blurb">{store.contact.email}<br />{store.contact.phone}</p>
+            <p className="brand-blurb">{store.contact.email}<br />{store.contact.phone}<br />{store.contact.address}</p>
           </div>
-          <div><h4>Shop</h4><ul>
-            <li><Link href={`${b}/shop`}>All products</Link></li>
-            {store.collections.map(c => <li key={c.slug}><Link href={`${b}/collections/${c.slug}`}>{c.name}</Link></li>)}
-            <li><Link href={`${b}/search`}>Search</Link></li>
-            <li><Link href={`${b}/wishlist`}>Wishlist</Link></li>
+          <div><h4>Shop the routine</h4><ul>
+            {BEHAVIOURS.map(beh => <li key={beh.key}><Link href={`${b}/shop?routine=${beh.key}`}>{beh.label}</Link></li>)}
+            <li><Link href={`${b}/shop`}>Everything</Link></li>
+            <li><Link href={`${b}#box`}>Build-a-Box</Link></li>
           </ul></div>
-          <div><h4>Company</h4><ul>
+          <div><h4>Clubhouse</h4><ul>
+            <li><Link href={`${b}#quiz`}>Pet quiz</Link></li>
+            <li><Link href={`${b}#club`}>Club wall</Link></li>
             <li><Link href={`${b}/about`}>About us</Link></li>
             <li><Link href={`${b}/journal`}>Journal</Link></li>
             <li><Link href={`${b}/contact`}>Contact</Link></li>
-            <li><Link href="/">← All 10 portfolio stores</Link></li>
           </ul></div>
           <div><h4>Help</h4><ul>
             <li><Link href={`${b}/faq`}>FAQ</Link></li>
-            <li><Link href={`${b}/cart`}>Your cart</Link></li>
+            <li><Link href={`${b}/cart`}>My Box / cart</Link></li>
             <li><Link href={`${b}/checkout`}>Checkout</Link></li>
+            <li><Link href={`${b}/wishlist`}>Wishlist</Link></li>
+            <li><Link href={`${b}/search`}>Search</Link></li>
             {store.socials.map(s => <li key={s}><a href={`https://www.${s.toLowerCase()}.com/`} target="_blank" rel="noreferrer">{s} ↗</a></li>)}
           </ul></div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {store.brand}. Original concept store — portfolio demonstration.</span>
-          <span>Free shipping over {money(store.freeShipOver)}</span>
+          <span>Free shipping over {money(store.freeShipOver)} · {store.promoCode} for {store.promoPct}% off</span>
         </div>
       </div>
       <BackToTop />

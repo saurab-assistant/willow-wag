@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { Sora, Manrope } from "next/font/google";
+import { Fredoka, Nunito_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--f-sora", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--f-manrope", display: "swap" });
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-fredoka", display: "swap" });
+const nunito = Nunito_Sans({ subsets: ["latin"], weight: ["400", "600", "700", "800", "900"], variable: "--f-nunito", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--f-caveat", display: "swap" });
 
-const vars = [sora, manrope].map(f => f.variable).join(" ");
+const vars = [fredoka, nunito, caveat].map(f => f.variable).join(" ");
 
-export const metadata: Metadata = { title: "Ten Stores — E-commerce Portfolio", description: "Ten original full e-commerce stores across jewellery, fashion, beauty, home and more." };
+export const metadata: Metadata = {
+  title: "Willow & Wag — Good pets. Great stuff.",
+  description: "The clubhouse scrapbook for dogs and cats: take the 3-tap quiz, build a routine box, and shop beds, harnesses, toys and treats sized to your animal.",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body className={vars}>{children}</body></html>;

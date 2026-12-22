@@ -7,10 +7,14 @@ import { useCart } from "../lib/cart";
 import { money, stars } from "../lib/format";
 import { variantPrice } from "../lib/pricing";
 import { ProductCard } from "./product";
+import { FitBadge } from "./clubhouse";
+import { fitFor, usePet } from "../lib/pet";
 
 
 export function PdpBuy({ store, product }: { store: Store; product: Product }) {
   const { add, toggleWish, isWished, showToast } = useCart();
+  const { pet } = usePet();
+  const fit = fitFor(product, pet);
   const [img, setImg] = useState(0);
   const [qty, setQtyLocal] = useState(1);
   const [sel, setSel] = useState<string[]>(product.variants.map(v => v.options[0]));
@@ -26,6 +30,14 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
   const comparePrice = product.compareAt ? variantPrice(product.compareAt, product.variants, sel) : undefined;
   const n = product.images.length;
   const step = (d: number) => setImg((img + d + n) % n);
+
+  const sizeApplied = useRef(false);
+  useEffect(() => {
+    if (!pet || sizeApplied.current) return;
+    sizeApplied.current = true;
+    setSel(product.variants.map(v =>
+      /size/i.test(v.name) && v.options.includes(pet.size) ? pet.size : v.options[0]));
+  }, [pet, product]);
 
   useEffect(() => {
     const el = buyRef.current; if (!el) return;
@@ -71,10 +83,22 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
         <p className="price" style={{ marginTop: ".8rem" }} aria-live="polite">{comparePrice && <s>{money(comparePrice)}</s>}<span key={unitPrice} className="price-tick">{money(unitPrice)}</span>
           {comparePrice && <span style={{ color: "var(--accent)", fontSize: ".95rem", marginLeft: ".6rem" }}>Save {money(comparePrice - unitPrice)}</span>}</p>
         <p className="desc">{product.description}</p>
+        {pet && fit ? (
+          <div className={`fit-panel fit-${fit.level}`} role="status">
+            <FitBadge product={product} />
+            <p>{fit.detail}</p>
+            <p className="fit-panel-note">Based on {pet.name.trim() || "your pet"}'s profile — <Link href={`/${store.slug}#quiz`}>retake the quiz</Link> if things have changed.</p>
+          </div>
+        ) : (
+          <div className="fit-panel fit-none">
+            <p><b>Will it fit your pet?</b> Take the 3-tap quiz and this page will answer for your animal by name.</p>
+            <Link className="btn accent small" href={`/${store.slug}#quiz`}>Start the quiz</Link>
+          </div>
+        )}
         {product.stock === "low" && <p className="stock-low">● Low stock — order soon to avoid disappointment</p>}
         {product.variants.map((v, vi) => (
           <fieldset className="variant-group" key={v.name} style={{ border: "none" }}>
-            <legend className="vlabel">{v.name}: <span>{sel[vi]}</span></legend>
+            <legend className="vlabel">{v.name}: <span>{sel[vi]}</span>{pet && /size/i.test(v.name) ? <span className="vlabel-pet"> · {pet.name.trim() || "your pet"} is size {pet.size}</span> : null}</legend>
             <div className="opts">{v.options.map(o => (
               <button key={o} className={`opt ${sel[vi] === o ? "on" : ""}`} aria-pressed={sel[vi] === o}
                 onClick={() => setSel(sel.map((x, i) => i === vi ? o : x))}>{o}</button>
@@ -88,7 +112,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
             <button aria-label="Increase quantity" onClick={() => setQtyLocal(Math.min(99, qty + 1))}>+</button>
           </div>
           <button className={`btn accent ${added ? "added" : ""}`} onClick={doAdd} aria-live="polite">
-            {added ? "Added to cart ✓" : `Add to cart — ${money(unitPrice * qty)}`}
+            {added ? "Added to My Box ✓" : `Add to My Box — ${money(unitPrice * qty)}`}
           </button>
           <button className="btn ghost wish-btn" aria-pressed={wished} aria-label={wished ? "Remove from wishlist" : "Save to wishlist"} onClick={() => { toggleWish(product.slug); showToast(wished ? "Removed from wishlist" : "Saved to wishlist"); }}>
             <svg key={String(wished)} className="heart" width="20" height="20" viewBox="0 0 24 24" fill={wished ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2Z" /></svg>
@@ -114,7 +138,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
 export function ProductReviews({ store, product }: { store: Store; product: Product }) {
   return (
     <section className="section wrap" id="reviews" style={{ paddingTop: 0 }}>
-      <div className="section-head"><div><p className="eyebrow">Reviews</p>
+      <div className="section-head"><div><p className="sticker-label">Club wall reviews</p>
         <h2 className="display">{product.rating} from {product.reviews} customers</h2></div></div>
       <div className="grid-3">
         {store.testimonials.map(t => (
@@ -209,7 +233,7 @@ export function CheckoutView({ store }: { store: Store }) {
   if (order) return (
     <div className="confirm">
       <div className="tick">✓</div>
-      <p className="eyebrow">Order {order}</p>
+      <p className="sticker-label">Order {order}</p>
       <h1 className="display">Thank you, {f.name.split(" ")[0]}.</h1>
       <p>Your {store.brand} order is confirmed (demo checkout — no payment was taken). A receipt would be sent to <b>{f.email}</b>. Estimated delivery: <b>3–5 business days</b> to {f.address}, {f.city} {f.postcode}.</p>
       {snapshot && <div className="confirm-summary">

@@ -3,57 +3,58 @@ import type { Store } from "../../lib/types";
 export const willowWag: Store = {
   "slug": "willow-wag",
   "brand": "Willow & Wag",
-  "industry": "Premium Pet Goods",
-  "tagline": "Joyful, hard-wearing essentials for dogs, cats and the homes they run.",
+  "industry": "Pet Goods",
+  "tagline": "Good pets. Great stuff. Beds, harnesses, toys and treats sized to your animal and their routine.",
   "announcement": "Free shipping over $50 · Use WAG15 for 15% off your first order",
   "promoCode": "WAG15",
   "promoPct": 15,
   "freeShipOver": 50,
   "shipFlat": 7,
   "theme": {
-    "bg": "#fff8ec",
+    "bg": "#FFF6E9",
     "surface": "#ffffff",
-    "ink": "#263238",
-    "muted": "#68737a",
-    "accent": "#1f7a6d",
+    "ink": "#232323",
+    "muted": "#5A5348",
+    "accent": "#C93A22",
     "accentInk": "#ffffff",
-    "line": "#f0e2c8",
-    "dark": "#17352f",
-    "darkInk": "#fdf3df",
-    "fontDisplay": "sora",
-    "fontBody": "manrope",
+    "line": "#EAD9BE",
+    "dark": "#1E36C9",
+    "darkInk": "#FFF6E9",
+    "fontDisplay": "fredoka",
+    "fontBody": "nunito",
     "radius": "24px",
-    "accentOnDark": "#7fc4b8", "motion": "playful", "imgFilter": "saturate(1.06) brightness(1.02)",
+    "accentOnDark": "#FFC93C", "motion": "playful", "imgFilter": "saturate(1.05)",
     "hero": "centered",
     "header": "classic",
     "card": "soft",
     "uppercase": false,
     "marquee": [
-      "Vet-reviewed designs",
+      "Take the 3-tap pet quiz",
       "Free shipping over $50",
       "15% off with WAG15",
+      "Build-a-Box: walk, play, nap, eat",
       "60-night sleep trial",
       "Washable everything"
     ]
   },
   "hero": {
-    "eyebrow": "Designed with vets, tested by very good pets",
-    "title": "Happier pets. Calmer homes. Fewer chewed shoes.",
+    "eyebrow": "The clubhouse scrapbook",
+    "title": "Good pets. Great stuff.",
     "sub": "Beds, harnesses, toys and care essentials made from materials that survive muddy paws, sharp claws and the washing machine — and still look good on your sofa.",
     "cta": "Shop bestsellers",
     "ctaHref": "/willow-wag/shop",
-    "image": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1200&auto=format&fit=crop",
-    "image2": "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?q=80&w=1200&auto=format&fit=crop"
+    "image": "/img/ww-play-toy.webp",
+    "image2": "/img/ww-eat-bowl.webp"
   },
   "story": {
     "eyebrow": "Our story",
     "title": "Started by a rescue dog with strong opinions.",
     "body": [
       "Willow was a nervous rescue collie who destroyed three beds, slipped two harnesses and taught our founder, a product designer, more about pet goods in a month than a decade of studio work. Everything we make still has to pass the Willow test: would it survive her, and would she choose it?",
-      "We design with vets and behaviourists, prototype with foster carers, and only release products that survive 200 wash cycles, a teething puppy panel and at least one determined cat. If it cannot be cleaned, repaired or recycled, it does not ship.",
+      "We prototype with foster carers and only release products that survive repeated wash cycles, a teething puppy panel and at least one determined cat. If it cannot be cleaned, repaired or recycled, it does not ship.",
       "Today Willow is grey-muzzled and mostly supervises. A portion of every order funds rescue shelter bedding, because every pet deserves a soft place to land — especially the ones still waiting."
     ],
-    "image": "https://images.unsplash.com/photo-1450778869180-41d0601e046e?q=80&w=1200&auto=format&fit=crop",
+    "image": "/img/ww-blanket.webp",
     "stats": [
       {
         "value": "180k+",
@@ -71,8 +72,8 @@ export const willowWag: Store = {
   },
   "values": [
     {
-      "title": "Vet-reviewed, always",
-      "body": "Every design is checked by vets and behaviourists for joint support, safe materials and stress-free use."
+      "title": "Specified plainly",
+      "body": "Materials and ingredients listed in full — foam, sisal, salmon, oatmeal — with nothing mysterious added."
     },
     {
       "title": "Washable everything",
@@ -89,19 +90,19 @@ export const willowWag: Store = {
   ],
   "testimonials": [
     {
-      "quote": "The Cloudnest bed is the first one our senior lab chooses over the sofa. His morning stiffness is visibly better.",
-      "name": "Hannah M.",
-      "role": "Labrador mum, Bristol"
+      "quote": "The Cloudnest bed is the first one our senior lab chooses over the sofa. He heads for it every evening, on schedule.",
+      "name": "Hannah Mercer",
+      "role": "With Biscuit, senior Labrador, Bristol"
     },
     {
       "quote": "Our cat ignored every scratcher for six years. She uses the Summit daily and the sofa arm is finally safe.",
-      "name": "Tomás E.",
-      "role": "Owned by a tabby named Pickle"
+      "name": "Tomás Esparza",
+      "role": "With Pickle, tabby, six years of sofa damage"
     },
     {
       "quote": "Harness survived a year of trail runs, river swims and one memorable fox incident. Still looks new after a wash.",
-      "name": "Grace L.",
-      "role": "Trail runner and spaniel person"
+      "name": "Grace Lindqvist",
+      "role": "With Mabel, trail-running spaniel"
     }
   ],
   "collections": [
@@ -109,25 +110,25 @@ export const willowWag: Store = {
       "slug": "dogs",
       "name": "For Dogs",
       "tagline": "Walks, play and training gear that keeps up.",
-      "image": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop"
+      "image": "/img/ww-walk-harness.webp"
     },
     {
       "slug": "cats",
       "name": "For Cats",
       "tagline": "Scratch, climb, hide and nap — on their terms.",
-      "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1200&auto=format&fit=crop"
+      "image": "/img/ww-scratcher.webp"
     },
     {
       "slug": "home",
       "name": "For the Home",
       "tagline": "Beds, bowls and care that suit your space too.",
-      "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=1200&auto=format&fit=crop"
+      "image": "/img/ww-nap-bed.webp"
     }
   ],
   "products": [
     {
       "slug": "cloudnest-bed",
-      "name": "Cloudnest Orthopaedic Bed",
+      "name": "Cloudnest Bolster Bed",
       "price": 129,
       "compareAt": 159,
       "collection": "home",
@@ -135,16 +136,16 @@ export const willowWag: Store = {
       "rating": 4.9,
       "reviews": 1240,
       "short": "Memory-foam support with a washable, dig-proof cover.",
-      "description": "A dual-layer memory foam base cushions joints and eases morning stiffness, while the bolstered rim gives chin-resters somewhere to lean. The cover unzips for washing, resists digging claws, and the non-slip base stays put on hard floors.",
+      "description": "A dual-layer memory foam base spreads weight evenly, while the bolstered rim gives chin-resters somewhere to lean. The cover unzips for washing, resists digging claws, and the non-slip base stays put on hard floors.",
       "details": [
-        "Dual-layer memory foam, vet-reviewed for joint support",
+        "Dual-layer memory foam that spreads weight evenly",
         "Removable, machine-washable cover",
         "Water-resistant inner liner for accidents",
         "60-night sleep trial with free returns"
       ],
       "images": [
-        "https://images.pexels.com/photos/11060022/pexels-photo-11060022.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-nap-bed.webp",
+        "/img/hero.webp"
       ],
       "variants": [
         {
@@ -188,8 +189,8 @@ export const willowWag: Store = {
         "Escape-resistant fit, tested on wrigglers"
       ],
       "images": [
-        "https://images.pexels.com/photos/5255612/pexels-photo-5255612.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-walk-harness.webp",
+        "/img/walk.webp"
       ],
       "variants": [
         {
@@ -232,8 +233,8 @@ export const willowWag: Store = {
         "1.5m length; rinses clean in seconds"
       ],
       "images": [
-        "https://images.pexels.com/photos/8434708/pexels-photo-8434708.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-lead.webp",
+        "/img/ww-walk-harness.webp"
       ],
       "variants": [
         {
@@ -269,8 +270,8 @@ export const willowWag: Store = {
         "Dishwasher safe"
       ],
       "images": [
-        "https://images.pexels.com/photos/7210673/pexels-photo-7210673.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-play-toy.webp",
+        "/img/play.webp"
       ],
       "variants": [
         {
@@ -297,16 +298,16 @@ export const willowWag: Store = {
       "rating": 4.8,
       "reviews": 433,
       "short": "A weighted maze bowl that slows gulpers down, beautifully.",
-      "description": "Glazed stoneware with gentle ridges that turn a 30-second inhale into a calm five-minute meal — better digestion, less bloat risk, fewer hiccups. Heavy enough not to skate across the floor, pretty enough to leave out.",
+      "description": "Glazed stoneware with gentle ridges that turn a 30-second inhale into a calmer, slower meal. Heavy enough not to skate across the floor, pretty enough to leave out.",
       "details": [
         "Food-safe glazed stoneware",
-        "Slows eating up to 5x",
+        "Maze ridges slow down fast eaters",
         "Weighted, non-slip base",
         "Dishwasher and microwave safe"
       ],
       "images": [
-        "https://images.pexels.com/photos/8434670/pexels-photo-8434670.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-eat-bowl.webp",
+        "/img/ww-bowl-alt.webp"
       ],
       "variants": [
         {
@@ -343,8 +344,8 @@ export const willowWag: Store = {
         "Tool-free assembly in five minutes"
       ],
       "images": [
-        "https://images.pexels.com/photos/20211109/pexels-photo-20211109.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-scratcher.webp",
+        "/img/cat.webp"
       ],
       "variants": [
         {
@@ -378,8 +379,8 @@ export const willowWag: Store = {
         "Suitable for kittens from 12 weeks"
       ],
       "images": [
-        "https://images.pexels.com/photos/5256706/pexels-photo-5256706.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1591160690555-5debfba289f0?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-eat-bowl.webp",
+        "/img/cat.webp"
       ],
       "variants": [
         {
@@ -404,17 +405,17 @@ export const willowWag: Store = {
       "collection": "home",
       "rating": 4.6,
       "reviews": 394,
-      "short": "A plastic-free wash for sensitive skin and muddy everything.",
-      "description": "Colloidal oatmeal and aloe calm itchy, sensitive skin while the solid bar format lasts as long as three bottles — with no plastic and no spills in the bath bag. Gentle enough for puppies and frequent washers, with a light honey scent.",
+      "short": "A plastic-free wash for muddy everything.",
+      "description": "Colloidal oatmeal and aloe in a solid bar format that lasts as long as three bottles — with no plastic and no spills in the bath bag. Gentle enough for puppies and frequent washers, with a light honey scent.",
       "details": [
-        "Soap-free, pH balanced for pets",
+        "Soap-free solid bar, easy to hold",
         "Colloidal oatmeal and aloe vera",
         "Lasts up to 40 washes",
         "Plastic-free, compostable packaging"
       ],
       "images": [
-        "https://images.pexels.com/photos/19145882/pexels-photo-19145882.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1535930749574-1399327ce78f?q=80&w=1200&auto=format&fit=crop"
+        "/img/play-p.webp",
+        "/img/ww-blanket.webp"
       ],
       "variants": [
         {
@@ -430,7 +431,7 @@ export const willowWag: Store = {
         "Dogs",
         "Cats",
         "Care",
-        "Sensitive skin"
+        "Washable"
       ],
       "stock": "in"
     },
@@ -451,8 +452,8 @@ export const willowWag: Store = {
         "Folds flat; cabin-size for most airlines"
       ],
       "images": [
-        "https://images.pexels.com/photos/2625782/pexels-photo-2625782.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=1200&auto=format&fit=crop"
+        "/img/cat-p.webp",
+        "/img/ww-scratcher.webp"
       ],
       "variants": [
         {
@@ -488,8 +489,8 @@ export const willowWag: Store = {
         "120 x 90cm, generous for sharing"
       ],
       "images": [
-        "https://images.pexels.com/photos/4955484/pexels-photo-4955484.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1548247416-ec66f4900b2e?q=80&w=1200&auto=format&fit=crop"
+        "/img/ww-blanket.webp",
+        "/img/ww-nap-bed.webp"
       ],
       "variants": [
         {
@@ -515,13 +516,13 @@ export const willowWag: Store = {
       "slug": "senior-dog-comfort",
       "title": "Helping a senior dog sleep — and wake — better",
       "excerpt": "Joint support, warmth and routine: small changes that make old bones happier.",
-      "image": "https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?q=80&w=1200&auto=format&fit=crop",
+      "image": "/img/ww-nap-bed.webp",
       "date": "2026-11-24",
       "readMins": 5,
       "body": [
-        "If your older dog takes a while to get going in the morning, the bed is the first place to look. Thin, flattened cushions let hips and elbows press into hard floors all night, and the stiffness shows at dawn.",
-        "Memory foam spreads weight evenly and keeps joints aligned, which is why vets recommend it for arthritic dogs. Look for a low entry edge too — a bed they have to climb into is a bed they will avoid when sore.",
-        "Warmth matters more than most owners realise. Senior dogs lose muscle and struggle to regulate temperature, so a blanket they can burrow under, placed away from draughts, genuinely improves sleep quality.",
+        "If your older dog takes a while to get going in the morning, the bed is the first place to look. Thin, flattened cushions let hips and elbows press into hard floors all night, and older dogs notice.",
+        "Memory foam spreads weight evenly, which is why many owners of older dogs choose it. Look for a low entry edge too — a bed they have to climb into is a bed they will avoid when sore.",
+        "Warmth matters more than most owners realise. Older dogs often feel the cold more, so a blanket they can burrow under, placed away from draughts, makes for a cosier night.",
         "Finally, keep the routine gentle and predictable: a short evening stroll, a toilet break last thing, and the same sleeping spot each night. Dogs are creatures of habit, and for an ageing body, predictability is comfort."
       ]
     },
@@ -529,7 +530,7 @@ export const willowWag: Store = {
       "slug": "cat-scratching-guide",
       "title": "Why cats scratch (and how to save your sofa)",
       "excerpt": "Scratching is communication, exercise and manicure in one. Work with it, not against it.",
-      "image": "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?q=80&w=1200&auto=format&fit=crop",
+      "image": "/img/ww-scratcher.webp",
       "date": "2026-10-19",
       "readMins": 4,
       "body": [
@@ -543,7 +544,7 @@ export const willowWag: Store = {
       "slug": "puppy-first-week",
       "title": "The first week with a puppy: a calm owner's checklist",
       "excerpt": "Sleep, toilet trips and tiny training wins — what actually matters in week one.",
-      "image": "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?q=80&w=1200&auto=format&fit=crop",
+      "image": "/img/ww-walk-harness.webp",
       "date": "2026-09-22",
       "readMins": 6,
       "body": [
@@ -603,6 +604,7 @@ export const willowWag: Store = {
     "Walks",
     "Play",
     "Training",
+    "Feeding",
     "Care",
     "Giftable"
   ]

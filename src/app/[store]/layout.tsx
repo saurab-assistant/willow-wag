@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getStore, stores } from "../../lib/stores";
 import { CartProvider } from "../../lib/cart";
+import { PetProvider } from "../../lib/pet";
 import { Header, Footer, CartDrawer, Toast } from "../../components/chrome";
 
 export function generateStaticParams() { return stores.map(s => ({ store: s.slug })); }
@@ -27,7 +28,7 @@ export default async function StoreLayout({ children, params }: { children: Reac
     "--font-display": `var(--f-${t.fontDisplay})`, "--font-body": `var(--f-${t.fontBody})`,
   } as React.CSSProperties;
   return (
-    <CartProvider storeSlug={store.slug}>
+    <CartProvider storeSlug={store.slug}><PetProvider>
       <div className={`store ${t.uppercase ? "upper" : ""}`} data-motion={t.motion || "calm"} style={vars}>
         <a className="skip-link" href="#main">Skip to content</a>
         <Header store={store} />
@@ -36,6 +37,6 @@ export default async function StoreLayout({ children, params }: { children: Reac
         <CartDrawer store={store} />
         <Toast />
       </div>
-    </CartProvider>
+    </PetProvider></CartProvider>
   );
 }
