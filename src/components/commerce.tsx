@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Product, Store } from "../lib/types";
 import { useCart } from "../lib/cart";
 import { money, stars } from "../lib/format";
@@ -125,12 +126,12 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
         </div>
         <ul className="details-list">{product.details.map(d => <li key={d}>{d}</li>)}</ul>
       </div>
-      {showBar && <div className="sticky-atc show">
+      {showBar && createPortal(<div className="sticky-atc show">
         <div className="sticky-atc-in wrap">
           <div className="sticky-meta"><b>{product.name}</b><span>{money(unitPrice)}</span></div>
           <button className={`btn accent ${added ? "added" : ""}`} onClick={doAdd}>{added ? "Added ✓" : "Add to cart"}</button>
         </div>
-      </div>}
+      </div>, buyRef.current?.closest(".store") || document.body)}
     </div>
   );
 }

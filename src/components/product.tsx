@@ -63,7 +63,7 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
             {product.images[1] && <Image className="img-b" src={product.images[1]} alt="" fill sizes="(max-width:720px) 50vw, 25vw" aria-hidden="true" />}
           </Link>
           {product.badge && <span className="badge">{product.badge}</span>}
-          {behaviour && <span className={`behaviour-tag tag-${behaviour}`}>{behaviour}</span>}
+          {behaviour && <span className={`behaviour-tag tag-${behaviour}`}>{behaviour[0].toUpperCase() + behaviour.slice(1)}</span>}
           <span className="starburst" aria-hidden="true"><span>{money(product.price)}</span></span>
           <button className={`wish ${wished ? "on" : ""}`} aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`} aria-pressed={wished}
             onClick={() => { toggleWish(product.slug); showToast(wished ? "Removed from wishlist" : "Saved to wishlist"); }}>

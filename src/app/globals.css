@@ -702,3 +702,90 @@ input[type=range]{accent-color:var(--tomato-d)}
   .polaroid-a{left:-2px;top:-8px}
   .quiz-card{margin-top:3.6rem}
 }
+
+/* round-4: 2026-12-23 audit fixes (collisions + tap targets, scrapbook intact) */
+.store{--accent:#1F7A4D}
+html{scroll-padding-top:96px}
+section[id],.quiz-card[id]{scroll-margin-top:96px}
+/* checkout summary: photo must fit its 64px column, never cover the name */
+.summary .cart-line .img{width:64px;height:64px}
+.summary .cart-line>div{min-width:0}
+.cart-line>div{min-width:0}
+/* quiz note clear of CTA shadows */
+.quiz-done .quiz-note{margin-top:1.05rem;display:block}
+/* polaroids: captions fully outside the quiz card */
+.ww-hero-stage{padding:1.6rem 2.2rem}
+.polaroid-a{left:-34px;top:2px}
+.polaroid-b{right:-26px;bottom:-34px}
+@media(max-width:1100px){.polaroid-a{left:-18px}.polaroid-b{right:-14px}}
+@media(max-width:960px){
+  .ww-hero-stage{padding:.4rem .2rem 0}
+  .polaroid-a{width:104px;left:0;top:-104px}
+  .quiz-card{margin-top:2.4rem}
+}
+/* card badge never slides under the starburst */
+.badge{max-width:calc(100% - 86px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){
+  .starburst{width:54px;height:54px;font-size:.88rem;top:6px;right:6px}
+  .badge{max-width:calc(100% - 72px);font-size:.72rem;top:8px;left:8px}
+}
+/* touch: quick CTA always visible on small screens; no invisible click layer */
+.quick{pointer-events:none}
+.card.collectible:hover .quick,.card.collectible:focus-within .quick,.quick.added{pointer-events:auto}
+@media(max-width:860px){
+  .quick{opacity:1;transform:none;pointer-events:auto;bottom:54px;left:8px;right:60px;
+    padding:.62rem .6rem;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Build-a-Box legend sits cleanly on the stripe */
+.box-slot legend{background:#fff;border-radius:12px;padding:.2rem .7rem .4rem;margin-left:.2rem}
+.slot-label{line-height:1.15}
+/* tap targets >=44px for standalone controls */
+.pill{min-height:44px}
+.chip{min-height:44px;display:inline-flex;align-items:center}
+.wish{width:44px;height:44px}
+.select{min-height:44px}
+.marquee-pause{width:44px;height:44px}
+.ww-logo{min-height:44px}
+.link-arrow{display:inline-flex;align-items:center;min-height:44px}
+.rating .link-arrow,.fit-panel-note a{min-height:0;display:inline}
+.crumbs a{display:inline-block;padding:.55rem .1rem}
+.remove-btn{padding:.55rem 0;display:inline-block}
+.footer ul{gap:.15rem}
+.footer ul a{display:inline-block;padding:.42rem 0;white-space:nowrap}
+@media(max-width:860px){.header-icons .icon-btn{width:44px;height:44px}}
+input[type=range]{min-height:32px}
+/* fixed furniture stacking + safe areas */
+.footer-bottom{padding-right:4.6rem}
+@media(max-width:860px){
+  .sticky-atc{bottom:calc(58px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(152px + env(safe-area-inset-bottom))}
+  .quick-choose{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+  .drawer-foot{padding-bottom:calc(1.3rem + env(safe-area-inset-bottom))}
+  .quiz-sticker{right:-6px}
+}
+.input::placeholder{color:#6B6252}
+
+/* round-4b: polaroid band below hero copy on stacked layouts */
+.footer ul a{white-space:normal}
+.polaroid-a{left:-72px;top:-12px}
+@media(max-width:1100px){.polaroid-a{left:-52px}}
+@media(max-width:960px){
+  .ww-hero-stage{margin-top:8.4rem}
+  .polaroid-a{left:2px;top:-122px;width:108px}
+  .polaroid figcaption{white-space:nowrap;font-size:1.08rem}
+}
+@media(min-width:961px){.polaroid-a{left:-112px;top:-18px;width:178px}}
+@media(max-width:860px){
+  .quick{position:absolute;bottom:54px;left:8px;right:60px;margin-top:0;width:auto}
+}
+@media(max-width:720px){
+  .starburst{width:48px;height:48px;font-size:.8rem}
+  .badge{max-width:calc(100% - 62px);font-size:.68rem;padding:.26rem .55rem}
+}
+@media(max-width:720px){
+  .quick{left:8px;right:8px;font-size:.9rem}
+  .starburst{width:44px;height:44px;font-size:.76rem}
+  .badge{font-size:.62rem;padding:.22rem .45rem;max-width:calc(100% - 56px)}
+}
+@media(max-width:720px){.quick{font-size:.8rem;padding:.62rem .25rem}}
+.quick{pointer-events:auto}
